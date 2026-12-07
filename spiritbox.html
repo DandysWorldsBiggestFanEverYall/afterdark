@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spirit Box | AFTERDARK</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d12;
+    color: #dce8e8;
+    font-family: Consolas, monospace;
+}
+
+header {
+    background: #101a20;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 1px solid #24444a;
+}
+
+header h1 {
+    color: #72e6d1;
+    letter-spacing: 9px;
+    font-size: 38px;
+}
+
+header p {
+    color: #718e91;
+    font-size: 11px;
+    margin-top: 10px;
+    letter-spacing: 3px;
+}
+
+nav {
+    background: #0c141a;
+    padding: 18px;
+    text-align: center;
+    border-bottom: 1px solid #1d353a;
+}
+
+nav a {
+    color: #8ba9a9;
+    text-decoration: none;
+    margin: 0 13px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #72e6d1;
+}
+
+.container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #72e6d1;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.description {
+    text-align: center;
+    color: #829b9c;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.scanner {
+    background: #101a20;
+    border: 1px solid #31545a;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 0 30px #72e6d111;
+}
+
+.label {
+    color: #718e91;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.frequency {
+    color: #72e6d1;
+    font-size: 55px;
+    margin: 20px;
+    text-shadow: 0 0 20px #72e6d177;
+}
+
+.status {
+    color: #72e6d1;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.visualizer {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 15px auto;
+}
+
+.bar {
+    background: #72e6d1;
+    width: 5px;
+    height: 8px;
+    border-radius: 5px;
+}
+
+.visualizer.active .bar {
+    animation: pulse .5s infinite alternate;
+}
+
+.bar:nth-child(2n) { animation-delay: .2s; }
+.bar:nth-child(3n) { animation-delay: .4s; }
+.bar:nth-child(4n) { animation-delay: .1s; }
+
+@keyframes pulse {
+    from { height: 8px; }
+    to { height: 55px; }
+}
+
+button {
+    background: transparent;
+    border: 1px solid #72e6d1;
+    color: #72e6d1;
+    padding: 13px 25px;
+    margin: 10px;
+    cursor: pointer;
+    font-family: Consolas, monospace;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+button:hover:not(:disabled) {
+    background: #72e6d1;
+    color: #080d12;
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.settings {
+    background: #101a20;
+    border: 1px solid #243c42;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.settings h3 {
+    color: #72e6d1;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.setting {
+    margin: 20px 0;
+    color: #829b9c;
+}
+
+input {
+    accent-color: #72e6d1;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.log {
+    background: #101a20;
+    border: 1px solid #243c42;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.log h3 {
+    color: #72e6d1;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+#wordLog {
+    color: #a9c3c1;
+    line-height: 2;
+    min-height: 60px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #526a6d;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-top: 1px solid #1d353a;
+}
+
+@media(max-width:600px) {
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+    .frequency {
+        font-size: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AFTERDARK</h1>
+    <p>PARANORMAL RESEARCH & INVESTIGATION</p>
+</header>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="spiritbox.html">SPIRIT BOX</a>
+    <a href="estes.html">ESTES METHOD</a>
+    <a href="recorder.html">RECORDER</a>
+    <a href="investigations.html">LOGBOOK</a>
+</nav>
+
+<div class="container">
+
+    <h2>SPIRIT BOX</h2>
+
+    <p class="description">
+        Welcome to the AFTERDARK digital audio scanner.
+        Experiment with simulated radio static,
+        frequency changes and randomly generated
+        voice fragments.
+    </p>
+
+    <div class="scanner">
+
+        <div class="label">CURRENT FREQUENCY</div>
+
+        <div class="frequency" id="frequency">
+            98.3
+        </div>
+
+        <div class="label">FM / SIMULATED SCAN</div>
+
+        <div class="visualizer" id="visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <div class="status" id="status">
+            ● STANDBY
+        </div>
+
+        <button id="start">▶ START SCAN</button>
+        <button id="stop" disabled>■ STOP SCAN</button>
+
+    </div>
+
+    <div class="settings">
+
+        <h3>SCANNER SETTINGS</h3>
+
+        <div class="setting">
+            Scan speed:
+            <span id="speedValue">Fast</span>
+            <input type="range" id="speed"
+                   min="1" max="5" value="4">
+        </div>
+
+        <div class="setting">
+            Volume:
+            <span id="volumeValue">25%</span>
+            <input type="range" id="volume"
+                   min="0" max="50" value="25">
+        </div>
+
+        <div class="setting">
+            Voice fragments:
+            <span id="voiceValue">ON</span>
+            <input type="checkbox" id="voices" checked>
+        </div>
+
+    </div>
+
+    <div class="log">
+
+        <h3>DETECTION LOG</h3>
+
+        <div id="wordLog">
+            Waiting for scanner activation...
+        </div>
+
+        <button id="clear">CLEAR LOG</button>
+
+    </div>
+
+</div>
+
+<footer>
+    AFTERDARK © 2026 | DIGITAL AUDIO EXPERIMENT
+</footer>
+
+<script>
+let audio;
+let master;
+let noise;
+let noiseGain;
+let filter;
+let running = false;
+let scanTimer;
+let voiceTimer;
+let words = [];
+
+const vocabulary = [
+    "hello", "help", "wait", "listen",
+    "there", "behind", "closer", "door",
+    "room", "light", "cold", "name",
+    "where", "who", "yes", "no",
+    "again", "quiet", "now", "here",
+    "friend", "home", "left", "right"
+];
+
+const start = document.getElementById("start");
+const stop = document.getElementById("stop");
+const statusText = document.getElementById("status");
+const frequency = document.getElementById("frequency");
+const visualizer = document.getElementById("visualizer");
+const wordLog = document.getElementById("wordLog");
+
+function speed() {
+    return [1400, 950, 650, 400, 230][
+        Number(document.getElementById("speed").value) - 1
+    ];
+}
+
+document.getElementById("speed").oninput = function() {
+    document.getElementById("speedValue").textContent =
+        ["Very slow", "Slow", "Medium", "Fast", "Very fast"][this.value - 1];
+};
+
+document.getElementById("volume").oninput = function() {
+    document.getElementById("volumeValue").textContent =
+        this.value + "%";
+
+    if (master && audio) {
+        master.gain.setTargetAtTime(
+            this.value / 100, audio.currentTime, 0.05
+        );
+    }
+};
+
+document.getElementById("voices").onchange = function() {
+    document.getElementById("voiceValue").textContent =
+        this.checked ? "ON" : "OFF";
+
+    if (!this.checked && "speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+};
+
+function createNoise() {
+    let buffer = audio.createBuffer(
+        1, audio.sampleRate * 2, audio.sampleRate
+    );
+
+    let data = buffer.getChannelData(0);
+
+    for (let i = 0; i < data.length; i++) {
+        data[i] = Math.random() * 2 - 1;
+    }
+
+    noise = audio.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+
+    filter = audio.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 1200;
+    filter.Q.value = 0.8;
+
+    noiseGain = audio.createGain();
+    noiseGain.gain.value = 0.12;
+
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(master);
+
+    noise.start();
+}
+
+function scan() {
+    if (!running) return;
+
+    frequency.textContent =
+        (88 + Math.random() * 20).toFixed(1);
+
+    filter.frequency.setTargetAtTime(
+        500 + Math.random() * 2500,
+        audio.currentTime, 0.05
+    );
+
+    noiseGain.gain.setTargetAtTime(
+        0.03 + Math.random() * 0.12,
+        audio.currentTime, 0.05
+    );
+
+    statusText.textContent = "● SCANNING FREQUENCIES";
+
+    scanTimer = setTimeout(scan, speed());
+}
+
+function generateVoice() {
+    if (!running) return;
+
+    if (document.getElementById("voices").checked &&
+        "speechSynthesis" in window) {
+
+        let word = vocabulary[
+            Math.floor(Math.random() * vocabulary.length)
+        ];
+
+        words.push(word);
+
+        if (words.length > 20) {
+            words.shift();
+        }
+
+        wordLog.textContent = words.join(" • ");
+
+        let voice = new SpeechSynthesisUtterance(word);
+        voice.rate = 0.85 + Math.random() * 0.4;
+        voice.pitch = 0.7 + Math.random() * 0.5;
+        voice.volume = 0.4;
+
+        speechSynthesis.speak(voice);
+    }
+}
+
+function beginScan() {
+    if (running) return;
+
+    let AudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) {
+        statusText.textContent = "AUDIO NOT SUPPORTED";
+        return;
+    }
+
+    audio = new AudioContext();
+    master = audio.createGain();
+
+    master.gain.value =
+        document.getElementById("volume").value / 100;
+
+    master.connect(audio.destination);
+
+    createNoise();
+
+    running = true;
+    start.disabled = true;
+    stop.disabled = false;
+
+    visualizer.classList.add("active");
+
+    scan();
+    voiceTimer = setInterval(generateVoice, 2500);
+}
+
+function endScan() {
+    if (!running) return;
+
+    running = false;
+
+    clearTimeout(scanTimer);
+    clearInterval(voiceTimer);
+
+    if (noise) {
+        noise.stop();
+        noise = null;
+    }
+
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+
+    if (audio) {
+        audio.close();
+        audio = null;
+    }
+
+    start.disabled = false;
+    stop.disabled = true;
+
+    visualizer.classList.remove("active");
+
+    statusText.textContent = "● SCANNER STOPPED";
+}
+
+start.onclick = beginScan;
+stop.onclick = endScan;
+
+document.getElementById("clear").onclick = function() {
+    words = [];
+    wordLog.textContent = "Log cleared.";
+};
+
+window.addEventListener("pagehide", endScan);
+</script>
+
+</body>
+</html>
