@@ -1,432 +1,200 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AFTERDARK | Spirit Box</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #080b0e;
-    color: #dce8e8;
-    font-family: Verdana, sans-serif;
-    text-align: center;
-}
-
-header {
-    padding: 35px 15px;
-    background: #10191d;
-    border-bottom: 1px solid #28545a;
-}
-
-h1 {
-    color: #8ce9df;
-    letter-spacing: 7px;
-    margin-bottom: 8px;
-}
-
-nav {
-    margin-top: 22px;
-}
-
-nav a {
-    color: #9ddbd5;
-    text-decoration: none;
-    margin: 8px;
-    font-size: 13px;
-}
-
-nav a:hover {
-    color: white;
-}
-
-main {
-    max-width: 850px;
-    margin: 35px auto;
-    padding: 20px;
-}
-
-.panel {
-    background: #10171b;
-    border: 1px solid #24464b;
-    border-radius: 12px;
-    padding: 25px;
-    margin: 22px 0;
-    box-shadow: 0 0 18px #102c30;
-}
-
-h2 {
-    color: #8ce9df;
-    letter-spacing: 2px;
-}
-
-#stationName {
-    color: #a5f5e9;
-    font-size: 22px;
-    margin: 18px 0;
-}
-
-#status {
-    color: #9aabab;
-    font-size: 13px;
-}
-
-button {
-    background: #18383b;
-    border: 1px solid #69b9b2;
-    color: #dffffb;
-    padding: 12px 20px;
-    margin: 7px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 13px;
-}
-
-button:hover {
-    background: #286064;
-}
-
-input, textarea, select {
-    width: 100%;
-    background: #080e11;
-    color: #dce8e8;
-    border: 1px solid #36575b;
-    padding: 12px;
-    margin: 8px 0 15px;
-    border-radius: 5px;
-    font-family: Verdana, sans-serif;
-}
-
-label {
-    display: block;
-    text-align: left;
-    color: #a5d9d4;
-    font-size: 13px;
-}
-
-#staticScreen {
-    height: 100px;
-    margin: 20px 0;
-    border: 1px solid #29464a;
-    border-radius: 7px;
-    background: #050708;
-    overflow: hidden;
-    position: relative;
-}
-
-#staticScreen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        #ffffff12 2px,
-        transparent 4px
-    );
-    opacity: 0.5;
-}
-
-#staticFlash {
-    position: absolute;
-    inset: 0;
-    background: repeating-radial-gradient(
-        circle,
-        #ffffff55 0px,
-        #ffffff08 2px,
-        transparent 4px
-    );
-    opacity: 0;
-}
-
-.flash {
-    animation: staticEffect 0.35s linear;
-}
-
-@keyframes staticEffect {
-    0% { opacity: 0.9; }
-    100% { opacity: 0; }
-}
-
-.small {
-    color: #84999a;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.warning {
-    color: #d6b98b;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-footer {
-    padding: 25px;
-    color: #617779;
-    font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#080b0e;color:#dce8e8;font-family:Verdana,sans-serif;text-align:center}
+header{padding:30px 15px;background:#10191d;border-bottom:1px solid #28545a}
+h1{color:#8ce9df;letter-spacing:7px;margin-bottom:8px}
+nav{margin-top:22px}nav a{color:#9ddbd5;text-decoration:none;margin:8px;font-size:13px}
+nav a:hover{color:white}
+main{max-width:850px;margin:30px auto;padding:18px}
+.panel{background:#10171b;border:1px solid #24464b;border-radius:12px;padding:23px;margin:20px 0;box-shadow:0 0 18px #102c30}
+h2{color:#8ce9df;letter-spacing:2px;font-size:18px}
+input,textarea,select{width:100%;background:#080e11;color:#dce8e8;border:1px solid #36575b;padding:12px;margin:8px 0 15px;border-radius:5px;font-family:Verdana,sans-serif}
+label{display:block;text-align:left;color:#a5d9d4;font-size:13px;margin-top:12px}
+button{background:#18383b;border:1px solid #69b9b2;color:#dffffb;padding:12px 18px;margin:7px;border-radius:6px;cursor:pointer;font-size:13px}
+button:hover{background:#286064}button:disabled{opacity:.5;cursor:not-allowed}
+.danger{background:#48272e;border-color:#a45c68}
+.small{color:#84999a;font-size:12px;line-height:1.7}
+.warning{color:#e1c78e;font-size:12px;line-height:1.7}
+.display{background:#050a0c;border:1px solid #29464a;border-radius:8px;padding:22px;margin:18px 0}
+#stationName{color:#a5f5e9;font-size:22px;margin:14px 0;overflow-wrap:anywhere}
+#status{color:#9aabab;font-size:13px;min-height:20px}
+#timer{color:#8ce9df;font-size:25px;margin-top:12px;font-variant-numeric:tabular-nums}
+#questionDisplay{color:#dffffb;font-size:17px;margin-top:12px;overflow-wrap:anywhere}
+.log-entry{background:#080e11;border-left:3px solid #69b9b2;padding:12px;margin:10px 0;text-align:left;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+footer{padding:25px;color:#617779;font-size:12px}
 </style>
 </head>
-
 <body>
-
 <header>
-    <h1>AFTERDARK</h1>
-    <p>SPIRIT BOX EXPERIMENT</p>
-
-    <nav>
-        <a href="index.html">HOME</a>
-        <a href="spiritbox.html">SPIRIT BOX</a>
-        <a href="estes.html">ESTES METHOD</a>
-        <a href="recorder.html">RECORDER</a>
-        <a href="investigations.html">INVESTIGATIONS</a>
-    </nav>
+<h1>AFTERDARK</h1>
+<p>SPIRIT BOX EXPERIMENT</p>
+<nav>
+<a href="index.html">HOME</a>
+<a href="spiritbox.html">SPIRIT BOX</a>
+<a href="estes.html">ESTES METHOD</a>
+<a href="recorder.html">RECORDER</a>
+<a href="investigations.html">INVESTIGATIONS</a>
+</nav>
 </header>
-
 <main>
+<section class="panel">
+<h2>01 / INVESTIGATION QUESTION</h2>
+<label for="question">Your question</label>
+<input id="question" type="text" placeholder="e.g. Are you alive?">
+<div class="small">The question is displayed during your session. The radio cannot detect or verify answers.</div>
+</section>
 
-    <section class="panel">
-        <h2>THE SPIRIT BOX</h2>
+<section class="panel">
+<h2>02 / STATION SETTINGS</h2>
+<label for="stationList">Stations — one per line</label>
+<textarea id="stationList" rows="5" placeholder="Station Name | https://direct-stream-url"></textarea>
+<button onclick="saveStations()">SAVE STATIONS</button>
+<label for="scanSpeed">Time on each station</label>
+<select id="scanSpeed">
+<option value="5">5 seconds</option><option value="8" selected>8 seconds</option><option value="12">12 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option>
+</select>
+<p class="small">Use direct audio stream URLs, not station webpages. Streams may buffer, change address, or block browser playback. Saved station settings stay in this browser.</p>
+</section>
 
-        <p class="small">
-            A radio-scanning experiment that switches between real
-            online radio broadcasts.
-        </p>
+<section class="panel">
+<h2>03 / LIVE RADIO SESSION</h2>
+<div class="display">
+<div class="small">CURRENT QUESTION</div>
+<div id="questionDisplay">No question entered</div>
+<div class="small" style="margin-top:20px">CURRENT STATION</div>
+<div id="stationName">NO STATION SELECTED</div>
+<div id="status">Waiting to start...</div>
+<div id="timer">00:00</div>
+</div>
+<audio id="radioAudio" controls style="width:100%;margin:10px 0"></audio>
+<button id="startButton" onclick="startSession()">START SESSION</button>
+<button onclick="nextStation()">NEXT STATION</button>
+<button class="danger" onclick="stopSession()">STOP SESSION</button>
+<p class="small">The player plays real online radio audio. Switching streams is not the same as scanning physical AM/FM frequencies.</p>
+</section>
 
-        <div id="staticScreen">
-            <div id="staticFlash"></div>
-        </div>
+<section class="panel">
+<h2>04 / MANUAL OBSERVATIONS</h2>
+<label for="observation">What did you hear?</label>
+<textarea id="observation" rows="3" placeholder="Write down the words or sounds you noticed."></textarea>
+<button onclick="addObservation()">ADD TO SESSION LOG</button>
+</section>
 
-        <div id="stationName">NO STATION SELECTED</div>
-        <div id="status">Waiting to start...</div>
+<section class="panel">
+<h2>05 / SESSION LOG</h2>
+<div class="small">The log records timestamps, station changes and notes you enter. It does not automatically transcribe or interpret broadcasts.</div>
+<div id="log" style="margin-top:15px"><p class="small">No entries yet.</p></div>
+<button onclick="exportLog()">EXPORT SESSION (.TXT)</button>
+<button class="danger" onclick="clearLog()">CLEAR LOG</button>
+</section>
 
-        <br>
-
-        <button onclick="startScanning()">START SCANNING</button>
-        <button onclick="nextStation()">NEXT STATION</button>
-        <button onclick="stopScanning()">STOP</button>
-
-        <br><br>
-
-        <label for="scanSpeed">Time on each station</label>
-        <select id="scanSpeed">
-            <option value="1">1 second — very fast</option>
-            <option value="2" selected>2 seconds</option>
-            <option value="3">3 seconds</option>
-            <option value="5">5 seconds</option>
-            <option value="8">8 seconds</option>
-        </select>
-
-        <audio id="radioAudio" controls style="width:100%; margin-top:15px;">
-        </audio>
-
-        <p class="small">
-            Audio comes from the selected online radio station.
-            Some streams may not work in every browser.
-        </p>
-    </section>
-
-    <section class="panel">
-        <h2>STATION SETTINGS</h2>
-
-        <p class="small">
-            Add stations using their direct audio stream URLs.
-            Put one station on each line in this format:
-        </p>
-
-        <p class="small">
-            Station Name | https://example.com/radio-stream.mp3
-        </p>
-
-        <textarea id="stationList" rows="7"
-        placeholder="Station One | paste direct stream URL here
-Station Two | paste direct stream URL here"></textarea>
-
-        <button onclick="saveStations()">SAVE STATIONS</button>
-
-        <p class="small">
-            These are placeholders, not working station links.
-            You must replace them with real stream URLs.
-        </p>
-    </section>
-
-    <section class="panel">
-        <h2>ABOUT THIS EXPERIMENT</h2>
-
-        <p class="small">
-            This tool scans real online radio broadcasts. It does not
-            generate voices, create words, or verify paranormal activity.
-        </p>
-
-        <p class="warning">
-            The following is fictional in-universe wording, not a verified
-            description of what the radio audio contains:
-            "Words are from real broadcasts with real responses from
-            entities, the speeches of entities have been generated into
-            a different voice due to copyright purposes."
-        </p>
-
-        <p class="small">
-            Any interpretation of a broadcast as a response from an
-            entity is unverified.
-        </p>
-    </section>
-
+<section class="panel">
+<h2>ABOUT THIS EXPERIMENT</h2>
+<p class="small">This tool switches between real online radio broadcasts. It does not generate voices, create words, or verify paranormal activity.</p>
+<p class="warning">Any apparent response is unverified and may simply be ordinary broadcast content. The system cannot establish communication with entities.</p>
+</section>
 </main>
-
-<footer>
-    AFTERDARK • PARANORMAL RESEARCH PROJECT
-</footer>
-
+<footer>AFTERDARK • PARANORMAL RESEARCH PROJECT</footer>
 <script>
-const audio = document.getElementById("radioAudio");
-const stationName = document.getElementById("stationName");
-const statusText = document.getElementById("status");
-const stationList = document.getElementById("stationList");
-const scanSpeed = document.getElementById("scanSpeed");
-const staticFlash = document.getElementById("staticFlash");
+const audio=document.getElementById("radioAudio");
+const stationName=document.getElementById("stationName");
+const statusText=document.getElementById("status");
+const stationList=document.getElementById("stationList");
+const questionInput=document.getElementById("question");
+let stations=[];
+let currentStation=-1;
+let scanTimer=null;
+let timerInterval=null;
+let secondsElapsed=0;
+let running=false;
+let sessionLog=[];
 
-let stations = [];
-let currentStation = -1;
-let scanTimer = null;
-let scanning = false;
-
-function saveStations() {
-    const lines = stationList.value.split("\n");
-
-    stations = lines.map(line => {
-        const parts = line.split("|");
-
-        if (parts.length < 2) return null;
-
-        return {
-            name: parts[0].trim(),
-            url: parts.slice(1).join("|").trim()
-        };
-    }).filter(station =>
-        station &&
-        station.name &&
-        station.url.startsWith("https://")
-    );
-
-    localStorage.setItem("afterdarkStations",
-        JSON.stringify(stations));
-
-    statusText.textContent =
-        stations.length + " station(s) saved.";
-
-    currentStation = -1;
+function elapsed(){return String(Math.floor(secondsElapsed/60)).padStart(2,"0")+":"+String(secondsElapsed%60).padStart(2,"0")}
+function stamp(){return new Date().toLocaleString()}
+function addLog(type,details){
+ sessionLog.push({time:stamp(),elapsed:elapsed(),station:stations[currentStation]?.name||"No station",type,details});
+ renderLog();
 }
-
-function loadStations() {
-    const saved = localStorage.getItem("afterdarkStations");
-
-    if (saved) {
-        try {
-            stations = JSON.parse(saved);
-            stationList.value = stations
-                .map(s => s.name + " | " + s.url)
-                .join("\n");
-        } catch {
-            stations = [];
-        }
-    }
+function renderLog(){
+ const box=document.getElementById("log");
+ box.replaceChildren();
+ if(!sessionLog.length){const p=document.createElement("p");p.className="small";p.textContent="No entries yet.";box.appendChild(p);return}
+ sessionLog.forEach(item=>{
+  const div=document.createElement("div");div.className="log-entry";
+  const strong=document.createElement("strong");strong.textContent=item.type;
+  const detail=document.createElement("div");detail.textContent=item.details;
+  const meta=document.createElement("div");meta.className="small";meta.textContent=item.time+" | "+item.elapsed+" | "+item.station;
+  div.append(strong,detail,meta);box.appendChild(div);
+ });
 }
-
-function showStatic() {
-    staticFlash.classList.remove("flash");
-
-    void staticFlash.offsetWidth;
-
-    staticFlash.classList.add("flash");
+function saveStations(){
+ const parsed=stationList.value.split("\n").map(line=>{
+  const i=line.indexOf("|");if(i<0)return null;
+  const name=line.slice(0,i).trim(),url=line.slice(i+1).trim();
+  try{const u=new URL(url);if(!name||!["https:","http:"].includes(u.protocol))return null;return{name,url:u.href}}catch{return null}
+ }).filter(Boolean);
+ if(!parsed.length){alert("Add at least one valid station name and HTTP(S) stream URL.");return}
+ stations=parsed;currentStation=-1;
+ try{localStorage.setItem("afterdarkStations",JSON.stringify(stations))}catch{}
+ statusText.textContent=stations.length+" station(s) saved.";
+ addLog("STATIONS SAVED",stations.map(s=>s.name).join(", "));
 }
-
-async function playStation(index) {
-    if (stations.length === 0) {
-        statusText.textContent =
-            "Add and save some station stream URLs first.";
-        return false;
-    }
-
-    currentStation = (index + stations.length) % stations.length;
-
-    const station = stations[currentStation];
-
-    audio.pause();
-    audio.src = station.url;
-    audio.load();
-
-    stationName.textContent = station.name;
-    statusText.textContent = "Connecting to broadcast...";
-
-    showStatic();
-
-    try {
-        await audio.play();
-        statusText.textContent = "Playing real radio broadcast.";
-        return true;
-    } catch (error) {
-        statusText.textContent =
-            "Could not play this stream. Check the URL or try another station.";
-        return false;
-    }
+function loadStations(){
+ try{const saved=JSON.parse(localStorage.getItem("afterdarkStations")||"[]");if(Array.isArray(saved))stations=saved.filter(s=>s&&typeof s.name==="string"&&typeof s.url==="string");}catch{stations=[]}
+ stationList.value=stations.map(s=>s.name+" | "+s.url).join("\n");
 }
-
-async function nextStation() {
-    if (stations.length === 0) {
-        statusText.textContent =
-            "Add and save station URLs first.";
-        return;
-    }
-
-    await playStation(currentStation + 1);
+async function playStation(index){
+ if(!stations.length){statusText.textContent="Add and save station URLs first.";return false}
+ currentStation=(index+stations.length)%stations.length;
+ const station=stations[currentStation];
+ audio.pause();audio.src=station.url;audio.load();
+ stationName.textContent=station.name;statusText.textContent="Connecting to broadcast...";
+ addLog("STATION CHANGE","Switched to "+station.name);
+ try{await audio.play();statusText.textContent="Playing real radio broadcast.";return true}
+ catch(e){statusText.textContent="Could not play this stream. Check its URL or availability.";return false}
 }
-
-async function startScanning() {
-    if (scanning) return;
-
-    if (stations.length === 0) {
-        statusText.textContent =
-            "Add and save station URLs before starting.";
-        return;
-    }
-
-    scanning = true;
-
-    const played = await playStation(currentStation + 1);
-
-    if (!played) {
-        scanning = false;
-        return;
-    }
-
-    scanTimer = setInterval(async () => {
-        if (!scanning) return;
-
-        await playStation(currentStation + 1);
-    }, Number(scanSpeed.value) * 1000);
+async function nextStation(){if(!stations.length){statusText.textContent="Add and save station URLs first.";return}await playStation(currentStation+1)}
+async function startSession(){
+ if(running)return;
+ if(!stations.length){alert("Save at least one station first.");return}
+ const q=questionInput.value.trim();if(!q){alert("Enter an investigation question first.");return}
+ running=true;secondsElapsed=0;
+ document.getElementById("questionDisplay").textContent=q;
+ document.getElementById("timer").textContent="00:00";
+ document.getElementById("startButton").disabled=true;
+ addLog("SESSION STARTED","Question: "+q);
+ const ok=await playStation(currentStation+1);
+ if(!ok){running=false;document.getElementById("startButton").disabled=false;addLog("PLAYBACK NOT STARTED","The selected stream could not be played.");return}
+ timerInterval=setInterval(()=>{secondsElapsed++;document.getElementById("timer").textContent=elapsed()},1000);
+ scanTimer=setInterval(()=>{if(running)playStation(currentStation+1)},Number(document.getElementById("scanSpeed").value)*1000);
 }
-
-function stopScanning() {
-    scanning = false;
-
-    if (scanTimer) {
-        clearInterval(scanTimer);
-        scanTimer = null;
-    }
-
-    audio.pause();
-    statusText.textContent = "Scanning stopped.";
+function stopSession(){
+ if(!running){audio.pause();statusText.textContent="Playback stopped.";return}
+ running=false;clearInterval(scanTimer);clearInterval(timerInterval);scanTimer=null;timerInterval=null;audio.pause();
+ statusText.textContent="Session stopped.";document.getElementById("startButton").disabled=false;
+ addLog("SESSION STOPPED","Session ended.");
 }
-
+function addObservation(){
+ const note=document.getElementById("observation").value.trim();if(!note){alert("Write an observation first.");return}
+ addLog("MANUAL OBSERVATION",note);document.getElementById("observation").value="";
+}
+function exportLog(){
+ if(!sessionLog.length){alert("There is no session log to export.");return}
+ let text="AFTERDARK INVESTIGATION LOG\nQuestion: "+questionInput.value+"\n\n";
+ sessionLog.forEach(x=>{text+="["+x.time+"] ["+x.elapsed+"] ["+x.station+"] "+x.type+": "+x.details+"\n\n"});
+ const blob=new Blob([text],{type:"text/plain"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="afterdark-session-log.txt";a.click();URL.revokeObjectURL(url);
+}
+function clearLog(){if(!confirm("Clear all entries in this session log?"))return;sessionLog=[];renderLog()}
+audio.addEventListener("error",()=>{statusText.textContent="Stream error. The station may be unavailable or block browser playback."});
+audio.addEventListener("waiting",()=>{statusText.textContent="Buffering broadcast..."});
 loadStations();
 </script>
-
 </body>
 </html>
