@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFTERDARK | Paranormal Investigations</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d12;
+    color: #dce8e8;
+    font-family: Consolas, monospace;
+}
+
+header {
+    background: #101a20;
+    padding: 25px;
+    border-bottom: 1px solid #24444a;
+    text-align: center;
+}
+
+header h1 {
+    color: #72e6d1;
+    font-size: 42px;
+    letter-spacing: 9px;
+}
+
+header p {
+    color: #718e91;
+    margin-top: 10px;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 18px;
+    background: #0c141a;
+    border-bottom: 1px solid #1d353a;
+}
+
+nav a {
+    color: #8ba9a9;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #72e6d1;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: radial-gradient(
+        ellipse at center,
+        #142d31 0%,
+        #080d12 70%
+    );
+}
+
+.tag {
+    color: #72e6d1;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin: 25px 0;
+    letter-spacing: 3px;
+}
+
+.hero p {
+    color: #829b9c;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: auto;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 30px;
+    border: 1px solid #72e6d1;
+    color: #72e6d1;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #72e6d1;
+    color: #080d12;
+    box-shadow: 0 0 20px #72e6d155;
+}
+
+section.content {
+    padding: 55px 8%;
+}
+
+.section-title {
+    color: #72e6d1;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #101a20;
+    border: 1px solid #243c42;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #72e6d1;
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #72e6d1;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #829b9c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.status {
+    color: #72e6d1;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #526a6d;
+    border-top: 1px solid #1d353a;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AFTERDARK</h1>
+    <p>PARANORMAL RESEARCH & INVESTIGATION</p>
+</header>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="spiritbox.html">SPIRIT BOX</a>
+    <a href="estes.html">ESTES METHOD</a>
+    <a href="recorder.html">RECORDER</a>
+    <a href="investigations.html">LOGBOOK</a>
+</nav>
+
+<div class="hero">
+    <div class="tag">WELCOME TO THE UNKNOWN</div>
+
+    <h2>BEYOND THE ORDINARY.</h2>
+
+    <p>
+        Welcome to AFTERDARK.
+        Explore audio experiments, paranormal investigation
+        techniques and digital research tools.
+        Enter the unknown and document what you discover.
+    </p>
+
+    <a href="spiritbox.html" class="button">
+        OPEN SPIRIT BOX →
+    </a>
+</div>
+
+<section class="content">
+
+    <h2 class="section-title">
+        INVESTIGATION EQUIPMENT
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="status">● AVAILABLE</div>
+            <h3>SPIRIT BOX</h3>
+            <p>
+                Experiment with simulated radio scanning,
+                static and audio fragments.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="status">● AVAILABLE</div>
+            <h3>ESTES METHOD</h3>
+            <p>
+                Explore the Estes Method and
+                document your audio experiments.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="status">● AVAILABLE</div>
+            <h3>AUDIO RECORDER</h3>
+            <p>
+                A space for recording and reviewing
+                audio observations.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="status">● AVAILABLE</div>
+            <h3>INVESTIGATION LOG</h3>
+            <p>
+                Keep track of observations,
+                recordings and experiment notes.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    AFTERDARK © 2026 | DIGITAL RESEARCH PROJECT
+</footer>
+
+</body>
+</html>
